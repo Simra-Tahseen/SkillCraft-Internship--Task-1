@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Modern dark gradient background */
+    background: radial-gradient(circle at 20% 30%, #1e1b4b 0%, #0f172a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Frosted Glass Container */
+.converter-card {
+    background: rgba(30, 41, 59, 0.45); /* Semi-transparent background */
+    backdrop-filter: blur(16px); /* Frosted blur effect */
+    -webkit-backdrop-filter: blur(16px);
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle light border edge */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 800; /* Maximum bold thickness */
+    margin-bottom: 8px;
+    text-align: center;
+    
+    /* Luxury Metallic Gold Gradient */
+    background: linear-gradient(135deg, #ffe082 0%, #dd6c76 50%, #f957ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Subtle glow behind the gold text for depth */
+    text-shadow: 0px 4px 20px rgba(223, 30, 62, 0.15);
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#temp-input {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    color: #fff;
+    font-size: 18px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#temp-input:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    background: rgba(15, 23, 42, 0.8);
+}
+
+#unit-select {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 0 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 14px;
+    padding-right: 45px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+#unit-select:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+/* Glass Result Boxes */
+.result-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.result-box:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: scale(1.01);
+}
+
+.result-box h2 {
+    color: #c084fc;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.result-box span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Text Animation Trigger Class */
+.pop-animation {
+    animation: textPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textPop {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* Style the dropdown option list container */
+#unit-select option {
+    background-color: #1e293b; /* Matches your result card dark theme color */
+    color: #ffffff;            /* Forces text to stay crisp white */
+    padding: 12px;
+}
+
+/* Fallback fix for system text color rendering bugs */
+#unit-select:focus option {
+    background-color: #0f141c;
+    color: #ffffff;
+}
